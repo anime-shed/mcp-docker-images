@@ -1,24 +1,33 @@
-# Docfork MCP Docker Mirror
+# MCP Docker Builds
 
-This repository hosts a GitHub Actions pipeline designed to automatically build and provide a Docker image for the [docfork-mcp](https://github.com/docfork/docfork-mcp) project.
+This repository hosts a GitHub Actions pipeline that automatically builds and publishes Docker images for various MCP (Model Context Protocol) servers.
 
-## Purpose
-The upstream `docfork-mcp` repository does not publish Docker images to a container registry. This project bridges that gap by:
-1.  Checking out the latest code from `docfork/docfork-mcp`.
-2.  Building the Docker image using the Dockerfile present in that repository.
-3.  Publishing the ready-to-use image to this repository's GitHub Container Registry (GHCR).
+## Images Provided
+Currently, this pipeline builds the following images:
+
+| Image | Source Description | Tag |
+|-------|--------------------|-----|
+| **docfork** | Mirror of [docfork/docfork-mcp](https://github.com/docfork/docfork-mcp) | `latest` |
+| **context7** | Custom build for Context7 MCP | `latest` |
 
 ## Usage
+These images are published to the GitHub Container Registry (GHCR) under the owner's namespace.
 
-### Pulling the Image
-You can pull the latest image built by this pipeline using:
-
+### Pulling the Images
 ```bash
-docker pull ghcr.io/<your-username>/<your-repo-name>:latest
-```
-*(Replace `<your-username>`, `<your-repo-name>` with this repository's details)*
+# Docfork
+docker pull ghcr.io/<your-username>/docfork:latest
 
-### triggers
-The pipeline is configured to run:
-- **Daily**: Automatically checks for updates and rebuilds.
-- **Manually**: Can be triggered manually from the "Actions" tab if an immediate update is needed.
+# Context7
+docker pull ghcr.io/<your-username>/context7:latest
+```
+
+## Configuration
+The pipeline relies on local Dockerfiles present in this repository:
+- `docfork.dockerfile`
+- `context7.dockerfile`
+
+**Triggers**:
+- **Daily**: Rebuilds every day at 00:00 UTC.
+- **Manual**: Can be triggered via the GitHub Actions UI.
+- **Push**: Rebuilds on push to main branch.
