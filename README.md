@@ -28,6 +28,6 @@ The pipeline relies on local Dockerfiles present in this repository:
 - `context7.dockerfile`
 
 **Triggers**:
-- **Daily**: Rebuilds every day at 00:00 UTC.
+- **Weekly**: Rebuilds every week on Sunday at 00:00 UTC.
 - **Manual**: Can be triggered via the GitHub Actions UI.
 - **Push**: Rebuilds on push to main branch.
